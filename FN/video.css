@@ -1,0 +1,96 @@
+
+
+h2 {
+    background-color: #a17a3e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.title-link {
+    text-decoration: none; 
+    color: white;           
+    position: relative;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f5f5;
+}
+
+.videolink{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    width:95%;
+    max-width:1000px;
+    animation:fadeIn 1s ease;
+}
+
+.videolink h1{
+    text-align:center;
+    color:#A0522D;
+    margin-bottom:30px;
+}
+
+.contenu{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.bloc{
+    flex:1;
+    min-width:280px;
+}
+
+.bloc h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:#333;
+}
+
+.grid{
+    list-style:none;
+    display:grid;
+    gap:15px;
+}
+
+.grid li{
+    background:#eee;
+    padding:15px;
+    border-radius:14px;
+    transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.grid li:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.grid a{
+    text-decoration:none;
+    color:#180909;
+    font-weight:500;
+}
+
+.pdf-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.pdf-item a.download{
+    background:#A0522D;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:.85rem;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrientationPro - Soutien Scolaire Madagascar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Super<span class="highlight">Coach</span></span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="active">Accueil</a>
+                <a href="#objectifs">Objectifs</a>
+                <a href="../systeme_d_orientation-main/orientation.html">S'orienter</a>
+                <a href="#" class="btn login-btn" id="openLoginModal">S'inscrire / Connexion</a>
+            </nav>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Modal d'inscription/connexion -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connexion / Inscription</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Onglets -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="login">Connexion</button>
+                    <button class="tab-btn" data-tab="register">Inscription</button>
+                </div>
+                
+                <!-- Formulaire de connexion -->
+                <div id="login-tab" class="tab-content active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Mot de passe</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn">
+                            <i class="fas fa-sign-in-alt"></i> Se connecter
+                        </button>
+                        
+                        <div id="login-message" class="message"></div>
+                    </form>
+                    
+                    <!-- Test rapide -->
+                    <div class="quick-test" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <p style="color: #666; margin-bottom: 10px; font-size: 14px;">Test rapide (cliquez directement) :</p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="testRedirect('bepc')" class="btn" style="background: #28a745; color: white; padding: 8px 15px; font-size: 14px;">
+                                <i class="fas fa-graduation-cap"></i> Aller à BEPC
+                            </button>
+                            <button onclick="testRedirect('bac')" class="btn" style="background: #007bff; color: white; padding: 8px 15px; font-size: 14px;">
+                                <i class="fas fa-university"></i> Aller à BAC
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire d'inscription -->
+                <div id="register-tab" class="tab-content">
+                    <form id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom</label>
+                                <input type="text" id="nom" name="nom" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="prenom">Prénom</label>
+                                <input type="text" id="prenom" name="prenom" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="genre">Genre</label>
+                                <select id="genre" name="genre" required>
+                                    <option value="">Sélectionner</option>
+                                    <option value="masculin">Masculin</option>
+                                    <option value="feminin">Féminin</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age">Âge</label>
+                                <input type="number" id="age" name="age" min="10" max="30" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="niveau">Niveau scolaire</label>
+                            <select id="niveau" name="niveau" required>
+                                <option value="">Sélectionner</option>
+                                <option value="bepc">BEPC</option>
+                                <option value="bac_A1">Bac A1</option>
+                                <option value="bac_A2">Bac A2</option>
+                                <option value="bac_C">Bac C</option>
+                                <option value="bac_D">Bac D</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm-password">Confirmer le mot de passe</label>
+                            <input type="password" id="confirm-password" name="confirm_password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn">
+                            <i class="fas fa-user-plus"></i> S'inscrire
+                        </button>
+                        
+                        <div id="register-message" class="message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Réussite scolaire pour tous les élèves de Madagascar</h1>
+                <p class="subtitle">
+                    Plateforme de soutien scolaire et d'orientation adaptée au système éducatif malgache
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn primary-btn" id="heroLoginBtn">
+                        <i class="fas fa-rocket"></i> Commencer maintenant
+                    </a>
+                    <a href="#objectifs" class="btn secondary-btn">
+                        <i class="fas fa-info-circle"></i> En savoir plus
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="floating-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="floating-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="floating-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="main-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Objectifs -->
+    <section id="objectifs" class="objectives">
+        <div class="container">
+            <h2>Nos Objectifs</h2>
+            <p class="section-subtitle">Ce que nous voulons accomplir</p>
+            
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Améliorer la compréhension</h3>
+                    <p>Des ressources pédagogiques claires et adaptées au contexte malgache</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Orientation éclairée</h3>
+                    <p>Aider les élèves à choisir la bonne filière selon leurs compétences</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Réussite aux examens</h3>
+                    <p>Augmenter les taux de réussite au BEPC et au BAC</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <p class="section-subtitle">Une question ? Contactez-nous</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@supercoach.mg</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+261 38 96 269 87</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Antananarivo, Madagascar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Votre nom" required>
+                        <input type="email" placeholder="Votre email" required>
+                        <textarea placeholder="Votre message..." rows="4" required></textarea>
+                        <button type="submit" class="btn primary-btn">
+                            <i class="fas fa-paper-plane"></i> Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Super<span class="highlight">Coach</span></span>
+                </div>
+                <p>Éducation accessible pour Madagascar</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SuperCoach. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Fonction pour test rapide
+        function testRedirect(type) {
+            // Fermer le modal
+            document.getElementById('loginModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Stocker des données de test
+            const testData = {
+                nom: "Test",
+                prenom: type === 'bepc' ? "Élève BEPC" : "Élève BAC",
+                email: "test@supercoach.mg",
+                niveau: type === 'bepc' ? 'bepc' : 'bac_A1',
+                genre: "masculin",
+                age: 16
+            };
+            localStorage.setItem('userData', JSON.stringify(testData));
+            
+            // Rediriger selon le type
+            if (type === 'bepc') {
+                window.location.href = '../FN/BEPC.html';
+            } else {
+                window.location.href = '../FN/BAC.html';
+            }
+        }
+    </script>
+</body>
+</html>

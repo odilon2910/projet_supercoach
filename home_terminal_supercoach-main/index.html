@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperCoach - Terminale</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Super<span class="highlight">Coach</span></span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="active"><i class="fas fa-home"></i> Accueil</a>
+                <a href="#matieres"><i class="fas fa-book"></i> Matières</a>
+                <a href="orientation.html"><i class="fas fa-compass"></i> Orientation</a>
+                <a href="#bac"><i class="fas fa-file-alt"></i> BAC</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="user-class">Terminale</span>
+                <a href="../accueil/index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bienvenue en <span class="highlight">Terminale</span></h1>
+                <p class="hero-subtitle">
+                    Votre année décisive vers l'enseignement supérieur
+                </p>
+                <div class="hero-cta">
+                    <a href="#matieres" class="btn primary-btn">
+                        <i class="fas fa-book"></i> Commencer les révisions
+                    </a>
+                    <a href="orientation.html" class="btn secondary-btn">
+                        <i class="fas fa-compass"></i> S'orienter
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Réussite BAC</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Séries</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Filières</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bloc anle objectifs-->
+
+    <section class="objectives">
+        <div class="container">
+            <h2 class="section-title">Votre Objectif Cette Année</h2>
+            <p class="section-subtitle">Réussir le BAC et trouver votre voie</p>
+            
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Réussite au BAC</h3>
+                    <p>Des ressources adaptées à chaque série pour exceller aux examens</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Orientation</h3>
+                    <p>Trouvez la filière universitaire qui correspond à vos talents</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Préparation Supérieure</h3>
+                    <p>Préparez-vous aux exigences des études universitaires</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les listes de séries -->
+    <section id="matieres" class="series">
+        <div class="container">
+            <h2 class="section-title">Votre Série</h2>
+            <p class="section-subtitle">Choisissez votre série pour accéder aux ressources</p>
+            
+            <div class="series-grid">
+                <a href="maths.html" class="serie-card">
+                    <div class="serie-header serie-c">
+                        <h3>Série C</h3>
+                        <p>Mathématiques - Physique</p>
+                    </div>
+                    <div class="serie-content">
+                        <p><i class="fas fa-calculator"></i> Mathématiques avancées</p>
+                        <p><i class="fas fa-atom"></i> Physique-Chimie</p>
+                        <p><i class="fas fa-desktop"></i> Informatique</p>
+                    </div>
+                </a>
+                
+                <a href="matieres-d.html" class="serie-card">
+                    <div class="serie-header serie-d">
+                        <h3>Série D</h3>
+                        <p>Mathématiques - Sciences</p>
+                    </div>
+                    <div class="serie-content">
+                        <p><i class="fas fa-calculator"></i> Mathématiques</p>
+                        <p><i class="fas fa-dna"></i> Sciences de la Vie</p>
+                        <p><i class="fas fa-flask"></i> Physique-Chimie</p>
+                    </div>
+                </a>
+                
+                <a href="matieres-a1.html" class="serie-card">
+                    <div class="serie-header serie-a1">
+                        <h3>Série A1</h3>
+                        <p>Lettres - Langues Modernes</p>
+                    </div>
+                    <div class="serie-content">
+                        <p><i class="fas fa-language"></i> Langues vivantes</p>
+                        <p><i class="fas fa-book"></i> Français approfondi</p>
+                        <p><i class="fas fa-landmark"></i> Philosophie</p>
+                    </div>
+                </a>
+                
+                <a href="matieres-a2.html" class="serie-card">
+                    <div class="serie-header serie-a2">
+                        <h3>Série A2</h3>
+                        <p>Lettres - Langues Classiques</p>
+                    </div>
+                    <div class="serie-content">
+                        <p><i class="fas fa-scroll"></i> Latin/Grec</p>
+                        <p><i class="fas fa-book"></i> Littérature</p>
+                        <p><i class="fas fa-history"></i> Histoire approfondie</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="bac" class="bac-section">
+        <div class="container">
+            <h2 class="section-title">Préparation BAC</h2>
+            <p class="section-subtitle">Tout ce dont vous avez besoin pour réussir</p>
+            
+            <div class="bac-features">
+                <div class="bac-feature">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Sujet-types BAC</h3>
+                    <p>Sujets des années précédentes avec corrections détaillées</p>
+                </div>
+                
+                <div class="bac-feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Suivi Progression</h3>
+                    <p>Visualisez vos progrès et identifiez vos points faibles</p>
+                </div>
+                
+                <div class="bac-feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Examens Blancs</h3>
+                    <p>Entraînez-vous en conditions réelles d'examen</p>
+                </div>
+                
+                <div class="bac-feature">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Planning</h3>
+                    <p>Organisez vos révisions jusqu'au jour J</p>
+                </div>
+            </div>
+            
+            <div class="bac-cta">
+                <a href="#" class="btn primary-btn">
+                    <i class="fas fa-download"></i> Télécharger le kit BAC
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="orientation-section">
+        <div class="container">
+            <h2 class="section-title">Et Après le BAC ?</h2>
+            <p class="section-subtitle">Découvrez les possibilités qui s'offrent à vous</p>
+            
+            <div class="orientation-cta">
+                <p>Vous hésitez entre plusieurs filières universitaires ?</p>
+                <a href="orientation.html" class="btn primary-btn large-btn">
+                    <i class="fas fa-compass"></i> Faire le test d'orientation
+                </a>
+                <p class="small-text">Test gratuit et personnalisé</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h3>SuperCoach Terminale</h3>
+                        <p>Réussite BAC & Orientation universitaire</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#">Accueil</a>
+                    <a href="#matieres">Séries</a>
+                    <a href="#bac">BAC</a>
+                    <a href="orientation.html">Orientation</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 SuerCoach. Développé pour l'éducation à Madagascar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

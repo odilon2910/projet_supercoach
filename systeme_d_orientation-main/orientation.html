@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Orientation - Trouve ta voie</title>
+    <link rel="stylesheet" href="orientation.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>🎓 Système d'Orientation</h1>
+            <p>Trouve la filière qui correspond à ton profil</p>
+        </div>
+        
+        <!-- bloc ho anle progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- Ho anle choix du diplôme -->
+        <div id="step1" class="step active">
+            <h2 class="step-title">Quel est ton diplôme ?</h2>
+            <div class="choices">
+                <button class="choice-btn" data-diploma="BEPC">
+                    <div class="choice-icon">📘</div>
+                    <div class="choice-content">
+                        <h3>BEPC</h3>
+                        <p>Orientation en classe de Seconde</p>
+                    </div>
+                </button>
+                
+                <button class="choice-btn" data-diploma="BAC">
+                    <div class="choice-icon">🎓</div>
+                    <div class="choice-content">
+                        <h3>BAC</h3>
+                        <p>Orientation dans les filières supérieures</p>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="navigation">
+                <div></div>
+                <button id="nextToQuestions" class="nav-btn next-btn">
+                    Commencer le questionnaire <span>→</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Ho anle questionnaire -->
+        <div id="step2" class="step">
+            <div id="questionContainer">
+                <!-- Via js, les questions seront placées ici, mifandimby -->
+            </div>
+            
+            <div class="navigation">
+                <button id="prevToDiploma" class="nav-btn prev-btn">
+                    <span>←</span> Retour
+                </button>
+                
+                <div class="question-counter">
+                    <span id="currentQuestion">1</span>/<span id="totalQuestions">5</span>
+                </div>
+                
+                <button id="nextQuestion" class="nav-btn next-btn">
+                    Suivant <span>→</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Ho anle résultats -->
+        <div id="step3" class="step">
+            <div id="resultsContainer">
+                <!-- Via js, les résultats seront injectés ici -->
+            </div>
+            
+            <div class="navigation">
+                <button id="restartTest" class="nav-btn prev-btn">
+                    <span>↻</span> <a href="../accueil/index.html" id="revennir">Retour à l'accueil</a>
+                </button>
+                
+                <button id="shareResults" class="nav-btn next-btn">
+                    Partager <span>📤</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>⚠️ Ces résultats sont indicatifs. Consulte un conseiller d'orientation.</p>
+        </div>
+    </div>
+
+    <script src="orientation.js"></script>
+</body>
+</html>
